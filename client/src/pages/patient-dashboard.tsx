@@ -137,7 +137,7 @@ export default function PatientDashboard() {
             variant={activeTab === "slots" ? "default" : "ghost"}
             size="sm"
             onClick={() => setActiveTab("slots")}
-            className={activeTab === "slots" ? "bg-white shadow-sm" : ""}
+            className={activeTab === "slots" ? "bg-white shadow-sm text-gray-900" : "text-gray-700 hover:text-gray-900"}
           >
             Available Slots
           </Button>
@@ -145,7 +145,7 @@ export default function PatientDashboard() {
             variant={activeTab === "bookings" ? "default" : "ghost"}
             size="sm"
             onClick={() => setActiveTab("bookings")}
-            className={activeTab === "bookings" ? "bg-white shadow-sm" : ""}
+            className={activeTab === "bookings" ? "bg-white shadow-sm text-gray-900" : "text-gray-700 hover:text-gray-900"}
           >
             My Bookings
           </Button>
@@ -176,7 +176,7 @@ export default function PatientDashboard() {
             {/* Time Slots Grid */}
             <Card>
               <CardHeader>
-                <CardTitle>Available Time Slots</CardTitle>
+                <CardTitle className="text-gray-900">Available Time Slots</CardTitle>
               </CardHeader>
               <CardContent>
                 {slotsLoading ? (
@@ -197,10 +197,10 @@ export default function PatientDashboard() {
                       <Button
                         key={slot.id}
                         variant="outline"
-                        className="p-3 h-auto flex-col hover:border-primary hover:text-primary"
+                        className="p-3 h-auto flex-col hover:border-primary hover:text-primary text-gray-900"
                         onClick={() => setSelectedSlot(slot)}
                       >
-                        <span>{formatTime(slot.startAt)}</span>
+                        <span className="text-gray-900">{formatTime(slot.startAt)}</span>
                       </Button>
                     ))}
                   </div>
@@ -213,7 +213,7 @@ export default function PatientDashboard() {
         {activeTab === "bookings" && (
           <Card>
             <CardHeader>
-              <CardTitle>My Appointments</CardTitle>
+              <CardTitle className="text-gray-900">My Appointments</CardTitle>
             </CardHeader>
             <CardContent>
               {bookingsLoading ? (
@@ -227,7 +227,7 @@ export default function PatientDashboard() {
                 <div className="text-center py-12">
                   <CalendarCheck className="h-12 w-12 text-gray-300 mx-auto mb-4" />
                   <p className="text-gray-500 mb-4">No appointments booked yet</p>
-                  <Button onClick={() => setActiveTab("slots")}>
+                  <Button onClick={() => setActiveTab("slots")} className="text-white">
                     Book your first appointment
                   </Button>
                 </div>
@@ -263,7 +263,7 @@ export default function PatientDashboard() {
       <Dialog open={!!selectedSlot} onOpenChange={() => setSelectedSlot(null)}>
         <DialogContent>
           <DialogHeader className="text-center">
-            <DialogTitle className="flex flex-col items-center space-y-2">
+            <DialogTitle className="flex flex-col items-center space-y-2 text-gray-900">
               <CalendarCheck className="h-8 w-8 text-green-500" />
               Confirm Appointment
             </DialogTitle>
@@ -294,12 +294,13 @@ export default function PatientDashboard() {
           )}
 
           <DialogFooter className="flex space-x-3">
-            <Button variant="outline" onClick={() => setSelectedSlot(null)}>
+            <Button variant="outline" onClick={() => setSelectedSlot(null)} className="text-gray-900">
               Cancel
             </Button>
             <Button 
               onClick={confirmBooking}
               disabled={bookSlotMutation.isPending}
+              className="text-white"
             >
               {bookSlotMutation.isPending ? "Booking..." : "Confirm Booking"}
             </Button>
