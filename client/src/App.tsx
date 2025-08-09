@@ -1,0 +1,76 @@
+import { Switch, Route } from "wouter";
+import { queryClient } from "./lib/queryClient";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { getAuthState } from "./lib/auth";
+import { useEffect, useState } from "react";
+import AuthPage from "@/pages/auth";
+import PatientDashboard from "@/pages/patient-dashboard";
+import AdminDashboard from "@/pages/admin-dashboard";
+import NotFound from "@/pages/not-found";
+
+function ProtectedRoute({ children, requiredRole }: { children: React.ReactNode; requiredRole?: string }) {
+  const [authState, setAuthState] = useState(getAuthState());
+
+  useEffect(() => {
+    const checkAuth = () => {
+      setAuthState(getAuthState());
+    };
+
+    // Check auth state on mount and storage changes
+    checkAuth();
+    window.addEventListener('storage', checkAuth);
+    
+    return () => {
+      window.removeEventListener('storage', checkAuth);
+    };
+  }, []);
+
+  if (!authState.isAuthenticated) {
+    return <AuthPage />;
+  }
+
+  if (requiredRole && authState.user?.role !== requiredRole) {
+    return <NotFound />;
+  }
+
+  return <>{children}</>;
+}
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/auth" component={AuthPage} />
+      <Route path="/">
+        <ProtectedRoute>
+          <PatientDashboard />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/dashboard">
+        <ProtectedRoute requiredRole="patient">
+          <PatientDashboard />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/admin">
+        <ProtectedRoute requiredRole="admin">
+          <AdminDashboard />
+        </ProtectedRoute>
+      </Route>
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Router />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;
