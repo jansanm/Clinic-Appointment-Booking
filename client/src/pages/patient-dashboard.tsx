@@ -94,11 +94,11 @@ export default function PatientDashboard() {
     }
   };
 
-  const formatTime = (dateString: string) => {
+  const formatTime = (dateString: string | Date) => {
     return format(new Date(dateString), "h:mm a");
   };
 
-  const formatDate = (dateString: string) => {
+  const formatDate = (dateString: string | Date) => {
     return format(new Date(dateString), "MMM d, yyyy");
   };
 
