@@ -1,6 +1,6 @@
 import { users, slots, bookings, type User, type InsertUser, type Slot, type InsertSlot, type Booking, type InsertBooking, type BookingWithDetails } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, gte, lte, desc } from "drizzle-orm";
+import { eq, and, gte, lte, desc, isNull } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 
 export interface IStorage {
@@ -73,9 +73,8 @@ export class DatabaseStorage implements IStorage {
       .where(
         and(
           gte(slots.startAt, fromDate),
-          lte(slots.endAt, toDate),
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          eq(bookings.slotId, null as any) // No booking exists
+          lte(slots.startAt, toDate), // Changed from endAt to startAt for proper filtering
+          isNull(bookings.slotId) // No booking exists
         )
       )
       .orderBy(slots.startAt);
