@@ -33,7 +33,10 @@ export default function AuthPage() {
     onSuccess: (data) => {
       setAuthState(data.user, data.token);
       toast({ title: "Login successful!" });
-      navigate(data.role === "admin" ? "/admin" : "/dashboard");
+      // Add a small delay to ensure auth state is saved
+      setTimeout(() => {
+        navigate(data.role === "admin" ? "/admin" : "/dashboard");
+      }, 100);
     },
     onError: (error: any) => {
       toast({

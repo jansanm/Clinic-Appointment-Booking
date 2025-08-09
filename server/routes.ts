@@ -75,7 +75,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.createUser(validatedData);
       const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '24h' });
 
-      res.status(201).json({ token, role: user.role, user: { id: user.id, name: user.name, email: user.email } });
+      res.status(201).json({ token, role: user.role, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
     } catch (error) {
       console.error('Register error:', error);
       res.status(400).json({ 
@@ -105,7 +105,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '24h' });
 
-      res.json({ token, role: user.role, user: { id: user.id, name: user.name, email: user.email } });
+      res.json({ token, role: user.role, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
     } catch (error) {
       console.error('Login error:', error);
       res.status(400).json({ 
